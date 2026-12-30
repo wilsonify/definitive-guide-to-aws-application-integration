@@ -8,6 +8,7 @@
         v-for="item in this.$store.state.food_items"
         :key="item.id"
         :item="item"
+        @item-updated="onItemUpdated"
       />
     </div>
   </div>
@@ -25,6 +26,17 @@ export default {
   mounted() {
     if (!store.state.user) store.commit(SET_USER, uuid());
     store.commit(ON_LOAD_FIXES);
+  },
+  methods: {
+    onItemUpdated(payload) {
+      const item = this.$store.state.food_items.find(
+        i => i.id === payload.id
+      );
+      if (item) {
+        item.ordered = payload.ordered;
+        item.errored = payload.errored;
+      }
+    }
   },
   components: {
     FoodItem

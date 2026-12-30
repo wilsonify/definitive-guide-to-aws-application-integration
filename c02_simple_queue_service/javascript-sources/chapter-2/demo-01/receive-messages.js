@@ -13,11 +13,11 @@ let params = {
 
 let promise = sqs.receiveMessage(params).promise();
 
-processMessage = function(data) {
+let processMessage = function(data) {
   console.log(JSON.stringify(data));
 };
 
-processError = function(error) {
+let processError = function(error) {
   console.log(error, error.stack);
 };
 

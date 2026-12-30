@@ -50,7 +50,7 @@ function handle(order, task_token) {
     };
 
     docClient.query(query_input).promise()
-        .then(data => prepareOrder(data.Items[0], task_token));
+        .then(data => prepareOrder(data.Items[0]));
     let params = {
         taskToken: task_token,
         result: 'PREPARED'

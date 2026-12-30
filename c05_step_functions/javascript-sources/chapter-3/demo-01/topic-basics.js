@@ -21,7 +21,7 @@ let sns = new AWS.SNS();
 // }) .promise()
 //     .then(data => subscribe(data.TopicArn));
 
-publishParams = {
+let publishParams = {
     TopicArn: 'arn:aws:sns:us-west-2:495525968791:API-TOPIC',
     MessageStructure: 'json',
     Message: JSON.stringify({

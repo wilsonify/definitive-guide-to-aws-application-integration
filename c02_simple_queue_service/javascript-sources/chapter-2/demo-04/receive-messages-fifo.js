@@ -8,7 +8,7 @@ let sqs = new AWS.SQS();
 
 let FIFO_QUEUE_URL = "https://sqs.us-west-2.amazonaws.com/495525968791/fifo-queue-2.fifo";
 
-getMessage = function(number) {
+let getMessage = function(number) {
   return {
     "QueueUrl": FIFO_QUEUE_URL,
     "MessageBody": "test message body" + number,
@@ -21,7 +21,7 @@ let p1 = sqs.sendMessage(getMessage(1)).promise();
 let p2 = sqs.sendMessage(getMessage(2)).promise();
 let p3 = sqs.sendMessage(getMessage(3)).promise();
 
-Promise.all([p1, p2, p3]);
+Promise.all([p1, p2, p3]).catch(error => console.log(error, error.stack));
 
 let params = {
   "QueueUrl": "https://sqs.us-west-2.amazonaws.com/495525968791/fifo-queue-2.fifo",
@@ -40,7 +40,7 @@ for(var i = 0; i < 10; i++) {
       .catch(error => processError(error));
 }
 
-processMessage = function(data) {
+let processMessage = function(data) {
   if (data.Messages) {
     console.log(data.Messages[0].Body + ":" + data.Messages[0].Attributes.MessageGroupId);
     if (counter++ % 3 === 0) {
@@ -53,6 +53,6 @@ processMessage = function(data) {
   }
 };
 
-processError = function(error) {
+let processError = function(error) {
   console.log(error, error.stack);
 };

@@ -1,8 +1,10 @@
 <template>
   <div class="about">
-    <input v-model.trim="phone" placeholder="phone number" />
+    <label for="phone">Phone number</label>
+    <input id="phone" v-model.trim="phone" placeholder="phone number" />
     <br />
-    <input v-model.trim="email" placeholder="email address" />
+    <label for="email">Email address</label>
+    <input id="email" v-model.trim="email" placeholder="email address" />
     <br />
     <button type="button" @click="on_subscribe_click()">
       Subscribe
@@ -25,11 +27,11 @@ export default {
   name: "about",
   methods: {
     on_enable_push_notifications_click() {
-      sns_caller.enablePushNotifications();
+      sns_caller.enablePushNotifications().catch(err => console.log(err));
       this.subscribe_message = "Push Notifications Enabled";
     },
     on_subscribe_click() {
-      sns_caller.subscribe(this.phone, this.email);
+      sns_caller.subscribe(this.phone, this.email).catch(err => console.log(err));
       store.commit(ON_SUBSCRIBE, {
         phone_number: this.phone,
         email: this.email

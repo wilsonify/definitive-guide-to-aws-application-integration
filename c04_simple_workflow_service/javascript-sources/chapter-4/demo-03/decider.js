@@ -20,7 +20,7 @@ function orchestrate(order, task_token) {
         return {
             decisionType: "ScheduleActivityTask",
             scheduleActivityTaskDecisionAttributes: {
-                activityId: activityName + "_" + Math.random(),
+                activityId: activityName + "_" + require('crypto').randomBytes(16).toString('hex'),
                 activityType: {
                     name: activityName,
                     version: "0.3"

@@ -1,13 +1,16 @@
 import json
 import decimal
 import boto3
+from botocore.config import Config
 import datetime
 import time
 
 
 def lambda_handler(event, context):
     session = boto3.Session()
-    dynamodb = session.resource("dynamodb")
+    dynamodb = session.resource(
+        "dynamodb", config=Config(connect_timeout=5, read_timeout=10)
+    )
     table = dynamodb.Table('orders')
     ts = time.time()
 

@@ -22,7 +22,7 @@ app.on('error', (err) => console.error(err.message));
 
 app.on('processing_error', (err) => console.error(err.message));
 
-setOrderStatus = (order, status) => {
+let setOrderStatus = (order, status) => {
     let request = {
         TableName: "orders",
         Key: {

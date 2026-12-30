@@ -21,7 +21,7 @@ exports.handler = async (event) => {
     return `Successfully processed ${event.Records.length} messages.`;
 };
 
-processOrders = async (orders) => {
+let processOrders = async (orders) => {
     if (orders && orders[0]) {
         let order = orders[0];
         switch(order.order_status.toUpperCase()) {
@@ -61,7 +61,7 @@ processOrders = async (orders) => {
     }
 };
 
-pushToQueue = async (order, queue_url) => {
+let pushToQueue = async (order, queue_url) => {
     let sqs = new AWS.SQS();
     let request = {
         "QueueUrl": queue_url,
@@ -72,7 +72,7 @@ pushToQueue = async (order, queue_url) => {
         .catch(error=> handleError(error))
 };
 
-setOrderStatus = async (order, status) => {
+let setOrderStatus = async (order, status) => {
     order.order_status = status;
     let request = {
         TableName: "orders",

@@ -22,7 +22,7 @@ function orchestrate(user_id, order_time, events, task_token) {
         return {
             decisionType: "ScheduleLambdaFunction",
             scheduleLambdaFunctionDecisionAttributes: {
-                id: '' + Math.random(),
+                id: '' + require('crypto').randomBytes(16).toString('hex'),
                 name: 'arn:aws:lambda:us-west-2:495525968791:function:lambda-activity',
                 input: JSON.stringify({
                     user_id: user_id,

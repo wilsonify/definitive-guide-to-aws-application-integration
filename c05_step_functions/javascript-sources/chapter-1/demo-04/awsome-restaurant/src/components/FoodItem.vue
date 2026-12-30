@@ -29,12 +29,19 @@ export default {
           .then(() => {
             console.log("success");
             store.commit(REMOVE_ITEM, this.item.id);
-            this.item.ordered = !this.item.ordered;
-            this.item.errored = false;
+            this.$emit("item-updated", {
+              id: this.item.id,
+              ordered: !this.item.ordered,
+              errored: false
+            });
           })
           .catch(err => {
             console.log(err);
-            this.item.errored = true;
+            this.$emit("item-updated", {
+              id: this.item.id,
+              ordered: this.item.ordered,
+              errored: true
+            });
           });
       } else {
         lambda_caller
@@ -42,20 +49,29 @@ export default {
           .then(t => {
             console.log("success");
             store.commit(ADD_ITEM, [this.item.id, t]);
-            this.item.ordered = !this.item.ordered;
-            this.item.errored = false;
+            this.$emit("item-updated", {
+              id: this.item.id,
+              ordered: !this.item.ordered,
+              errored: false
+            });
           })
           .catch(err => {
             console.log(err);
-            this.item.errored = true;
+            this.$emit("item-updated", {
+              id: this.item.id,
+              ordered: this.item.ordered,
+              errored: true
+            });
           });
       }
     }
   },
   mounted() {
-    this.item.ordered = this.$store.getters["get_ordered_items"].has(
-      this.item.id
-    );
+    this.$emit("item-updated", {
+      id: this.item.id,
+      ordered: this.$store.getters["get_ordered_items"].has(this.item.id),
+      errored: this.item.errored
+    });
   },
   name: "FoodItem",
   data: function() {

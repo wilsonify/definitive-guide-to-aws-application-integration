@@ -39,6 +39,8 @@ Notification.requestPermission().then(permission => {
   } else {
     console.log("Unable to get permission to notify.");
   }
+}).catch(err => {
+  console.log("An error occurred while requesting notification permission. ", err);
 });
 
 messaging.onMessage(payload => {

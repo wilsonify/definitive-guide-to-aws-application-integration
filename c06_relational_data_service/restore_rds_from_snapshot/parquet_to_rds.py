@@ -8,11 +8,13 @@ from urllib.parse import quote_plus
 
 import pandas as pd
 from boto3 import Session
+from botocore.config import Config
 from sqlalchemy import create_engine
 
 # === CONFIGURATION (defaults from env) ===
 DEFAULT_SOURCE_S3_BUCKET = os.getenv("SOURCE_S3_BUCKET", "your-bucket-name")
 DEFAULT_SOURCE_S3_PREFIX = os.getenv("SOURCE_S3_PREFIX", "parquet-snapshot/")
+DEFAULT_SOURCE_S3_BUCKET_OWNER = os.getenv("SOURCE_S3_BUCKET_OWNER", "495525968791")
 PGHOST = os.getenv("PGHOST", "your-rds-endpoint.rds.amazonaws.com")
 PGPORT = int(os.getenv("PGPORT", 5432))
 PGUSER = os.getenv("PGUSER", "your-user")
@@ -20,7 +22,9 @@ PGPASSWORD = os.getenv("PGPASSWORD", "your-password")
 PGDATABASE = os.getenv("PGDATABASE", "your-database")
 
 s3_session = Session()
-s3 = s3_session.client('s3')
+s3 = s3_session.client(
+    's3', config=Config(connect_timeout=5, read_timeout=10)
+)
 
 
 def list_parquet_files(bucket, prefix):
@@ -32,7 +36,9 @@ def list_parquet_files(bucket, prefix):
 
 
 def s3_parquet_to_dataframe(bucket, key):
-    response = s3.get_object(Bucket=bucket, Key=key)
+    response = s3.get_object(
+        Bucket=bucket, Key=key, ExpectedBucketOwner=DEFAULT_SOURCE_S3_BUCKET_OWNER
+    )
     body = response['Body']
     body_bytes = body.read()
     buffer = BytesIO(body_bytes)

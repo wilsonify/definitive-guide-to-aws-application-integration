@@ -12,7 +12,7 @@ let receiveMessageRequest = {
   WaitTimeSeconds: 20
 };
 
-deleteMessage = function(handle) {
+let deleteMessage = function(handle) {
   let deletePromise = sqs.deleteMessage({
     QueueUrl: QUEUE_URL,
     ReceiptHandle: handle
@@ -21,7 +21,7 @@ deleteMessage = function(handle) {
                .catch(error => console.log(error, error.stack))
 };
 
-processData = function(data) {
+let processData = function(data) {
   let messages = data.Messages;
   if (messages && messages.size > 0) {
     let handle = messages[0].ReceiptHandle;
